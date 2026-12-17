@@ -1,17 +1,23 @@
 package main
 
 import (
-	"darkstore/config"
-	"fmt"
 	"log"
+
+	"darkstore/config"
+	"darkstore/internal/bootstrap"
 )
 
 func main() {
 	cfg, err := config.LoadConfig("config.yaml")
 	if err != nil {
-		panic(fmt.Sprintf("Ошибка: невалидный конфиг, %v", err))
+		log.Fatalf("Ошибка загрузки конфигурации: %v", err)
 	}
 
-	log.Printf("DB: %s", cfg.Database.DBName)
+	storage, err := bootstrap.InitPGStorage(cfg)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer storage.Close()
+	log.Println("PostgreSQL успешно подключен")
 
 }
