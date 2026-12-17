@@ -1,0 +1,7 @@
+database:
+  host: host
+  port: port
+  username: postgres
+  password: postgres
+  name: name_db
+  ssl_mode: disable
