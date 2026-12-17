@@ -14,7 +14,9 @@ func (s *PGStorage) TakeStock(ctx context.Context, orderID uuid.UUID, items []*m
 	if err != nil {
 		return fmt.Errorf("ошибка начала транзакции: %w", err)
 	}
-	defer tx.Rollback(ctx)
+	defer func() {
+		_ = tx.Rollback(ctx)
+	}()
 
 	// Регистрируем заказ
 	queryText, args, err := s.insertProcessedOrderQuery(orderID).ToSql()

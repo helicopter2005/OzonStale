@@ -30,7 +30,9 @@ func (s *PGStorage) UpdateProducts(ctx context.Context, products []*models.Produ
 	if err != nil {
 		return fmt.Errorf("ошибка начала транзакции: %w", err)
 	}
-	defer tx.Rollback(ctx)
+	defer func() {
+		_ = tx.Rollback(ctx)
+	}()
 
 	for _, sku := range skus {
 		product := bySKU[sku]
