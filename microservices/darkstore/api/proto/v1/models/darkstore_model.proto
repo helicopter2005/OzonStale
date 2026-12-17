@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package darkstore.models.v1;
+
+option go_package = "darkstore/internal/pb/models";
+
+message Product {
+  string sku = 1;
+  string name = 2;
+  string category = 3;
+  double price = 4;
+  int32 quantity = 5;
+  bool available = 6;
+}
+
+message ProductInput {
+  string sku = 1;
+  string name = 2;
+  string category = 3;
+  double price = 4;
+  int32 quantity = 5;
+  bool is_active = 6;
+}
+
+message StockItem {
+  string sku = 1;
+  int32 quantity = 2;
+}

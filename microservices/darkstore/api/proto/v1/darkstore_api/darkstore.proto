@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package darkstore.v1;
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "proto/v1/models/darkstore_model.proto";
+
+option go_package = "darkstore/internal/pb/darkstore_api";
+
+service DarkStoreService {
+  rpc GetProducts(GetProductsRequest) returns (GetProductsResponse) {
+    option (google.api.http) = {
+      get: "/products"
+    };
+  }
+
+  rpc AddProducts(AddProductsRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/products"
+      body: "*"
+    };
+  }
+
+  rpc UpdateProducts(UpdateProductsRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      put: "/products"
+      body: "*"
+    };
+  }
+
+  rpc TakeStock(TakeStockRequest) returns (google.protobuf.Empty);
+}
+
+message GetProductsRequest {
+  repeated string skus = 1;
+  string category = 2;
+}
+
+message GetProductsResponse {
+  repeated darkstore.models.v1.Product products = 1;
+}
+
+message AddProductsRequest {
+  repeated darkstore.models.v1.ProductInput products = 1;
+}
+
+message UpdateProductsRequest {
+  repeated darkstore.models.v1.ProductInput products = 1;
+}
+
+message TakeStockRequest {
+  string order_id = 1;
+  repeated darkstore.models.v1.StockItem items = 2;
+}
