@@ -45,7 +45,7 @@ func (s *PGStorage) TakeStock(ctx context.Context, orderID uuid.UUID, items []*m
 		}
 
 		if result.RowsAffected() == 0 {
-			return fmt.Errorf("недостаточно товара или товар недоступен: %s", item.SKU)
+			return fmt.Errorf("%w: %s", models.ErrInsufficientStock, item.SKU)
 		}
 	}
 

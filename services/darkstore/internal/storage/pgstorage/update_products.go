@@ -17,10 +17,10 @@ func (s *PGStorage) UpdateProducts(ctx context.Context, products []*models.Produ
 	skus := make([]string, 0, len(products))
 	for i, product := range products {
 		if product == nil || product.SKU == "" {
-			return fmt.Errorf("некорректный товар i = %d: отсутствует SKU", i)
+			return fmt.Errorf("%w: отсутствует SKU по индексу %d", models.ErrInvalidProduct, i)
 		}
 		if _, exists := bySKU[product.SKU]; exists {
-			return fmt.Errorf("повторяющийся SKU: %s", product.SKU)
+			return fmt.Errorf("%w: повторяющийся SKU %s", models.ErrInvalidProduct, product.SKU)
 		}
 		bySKU[product.SKU] = product
 		skus = append(skus, product.SKU)
@@ -44,7 +44,7 @@ func (s *PGStorage) UpdateProducts(ctx context.Context, products []*models.Produ
 			return fmt.Errorf("ошибка обновления товара %s: %w", sku, err)
 		}
 		if result.RowsAffected() == 0 {
-			return fmt.Errorf("товар с SKU %s не найден", sku)
+			return fmt.Errorf("%w: %s", models.ErrProductNotFound, sku)
 		}
 	}
 

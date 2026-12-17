@@ -15,7 +15,7 @@ func (s *PGStorage) AddProducts(ctx context.Context, products []*models.Product)
 
 	for i, product := range products {
 		if product == nil || product.SKU == "" {
-			return fmt.Errorf("некорректный товар по индексу %d: отсутствует SKU", i)
+			return fmt.Errorf("%w: отсутствует SKU по индексу %d", models.ErrInvalidProduct, i)
 		}
 	}
 
