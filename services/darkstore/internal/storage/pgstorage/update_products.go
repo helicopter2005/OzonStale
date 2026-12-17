@@ -59,6 +59,7 @@ func (s *PGStorage) updateProductQuery(product *models.Product) squirrel.Sqlizer
 		Set("name", product.Name).
 		Set("category", product.Category).
 		Set("price", product.Price).
+		Set("quantity", product.Quantity).
 		Set("is_active", product.IsActive).
 		Where(squirrel.Eq{"sku": product.SKU}).
 		PlaceholderFormat(squirrel.Dollar)
