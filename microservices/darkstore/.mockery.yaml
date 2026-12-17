@@ -1,0 +1,9 @@
+packages:
+  darkstore/internal/services/darkstore:
+    config:
+      dir: "{{.InterfaceDir}}/mocks"
+      filename: "mocks.go"
+      pkgname: "mocks"
+      structname: "{{.InterfaceName}}"
+    interfaces:
+      Storage:
