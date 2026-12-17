@@ -19,5 +19,4 @@ func main() {
 	}
 	defer storage.Close()
 	log.Println("PostgreSQL успешно подключен")
-
 }
