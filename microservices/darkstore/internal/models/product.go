@@ -10,7 +10,7 @@ type Product struct {
 	Name     string
 	Category string
 	Price    float64
-	Quantity int
+	Quantity int32
 	IsActive bool
 }
 

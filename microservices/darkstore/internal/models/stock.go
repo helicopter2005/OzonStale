@@ -4,7 +4,7 @@ import "fmt"
 
 type StockItem struct {
 	SKU      string
-	Quantity int
+	Quantity int32
 }
 
 func (s *StockItem) Validate() error {
