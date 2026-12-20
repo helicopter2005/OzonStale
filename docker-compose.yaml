@@ -1,0 +1,58 @@
+services:
+  darkstore-postgres:
+    image: postgres:17-alpine
+    container_name: darkstore-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: darkstore_db
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - darkstore-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d darkstore_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - ozonstale-net
+
+  darkstore:
+    build:
+      context: ./microservices/darkstore
+      dockerfile: Dockerfile
+    image: ozonstale-darkstore:local
+    container_name: darkstore
+    volumes:
+      - ./microservices/darkstore/config.docker.yaml:/app/config.yaml:ro
+    depends_on:
+      darkstore-postgres:
+        condition: service_healthy
+    networks:
+      - ozonstale-net
+
+  gateway:
+    build:
+      context: ./microservices/gateway
+      dockerfile: Dockerfile
+    image: ozonstale-gateway:local
+    container_name: gateway
+    volumes:
+      - ./microservices/gateway/config.docker.yaml:/app/config.yaml:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      darkstore:
+        condition: service_started
+    networks:
+      - ozonstale-net
+
+volumes:
+  darkstore-postgres-data:
+    name: darkstore_darkstore-postgres-data
+
+networks:
+  ozonstale-net:
+    name: ozonstale-net
+    driver: bridge

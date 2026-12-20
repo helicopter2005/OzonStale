@@ -1,0 +1,10 @@
+grpc:
+  address: :50051
+
+database:
+  host: darkstore-postgres
+  port: 5432
+  username: postgres
+  password: postgres
+  name: darkstore_db
+  ssl_mode: disable
