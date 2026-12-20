@@ -8,7 +8,7 @@ import (
 	"google.golang.org/protobuf/types/known/emptypb"
 )
 
-func (s *DarkStoreServer) UpdateProducts(
+func (s *DarkStoreAPI) UpdateProducts(
 	ctx context.Context,
 	req *darkstore_api.UpdateProductsRequest,
 ) (*emptypb.Empty, error) {

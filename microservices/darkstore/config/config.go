@@ -9,6 +9,7 @@ import (
 
 type Config struct {
 	Database DatabaseConfig `yaml:"database"`
+	GRPC     GRPCConfig     `yaml:"grpc"`
 }
 
 type DatabaseConfig struct {
@@ -18,6 +19,10 @@ type DatabaseConfig struct {
 	Password string `yaml:"password"`
 	DBName   string `yaml:"name"`
 	SSLMode  string `yaml:"ssl_mode"`
+}
+
+type GRPCConfig struct {
+	Address string `yaml:"address"`
 }
 
 func LoadConfig(filename string) (*Config, error) {

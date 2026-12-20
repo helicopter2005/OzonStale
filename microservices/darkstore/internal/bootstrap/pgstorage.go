@@ -3,6 +3,7 @@ package bootstrap
 import (
 	"context"
 	"fmt"
+	"log"
 	"net/url"
 	"time"
 
@@ -10,7 +11,7 @@ import (
 	"darkstore/internal/storage/pgstorage"
 )
 
-func InitPGStorage(cfg *config.Config) (*pgstorage.PGStorage, error) {
+func InitPGStorage(cfg *config.Config) *pgstorage.PGStorage {
 	connectionString := fmt.Sprintf(
 		"postgres://%s@%s:%d/%s?sslmode=%s",
 		url.UserPassword(cfg.Database.Username, cfg.Database.Password),
@@ -25,8 +26,8 @@ func InitPGStorage(cfg *config.Config) (*pgstorage.PGStorage, error) {
 
 	storage, err := pgstorage.NewPGStorage(ctx, connectionString)
 	if err != nil {
-		return nil, fmt.Errorf("ошибка инициализации PostgreSQL: %w", err)
+		log.Panic(fmt.Sprintf("Ошибка инит БД, %v", err))
 	}
 
-	return storage, nil
+	return storage
 }

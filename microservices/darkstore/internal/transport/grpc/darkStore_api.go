@@ -16,13 +16,13 @@ type darkStoreService interface {
 	TakeStock(ctx context.Context, orderID uuid.UUID, items []*models.StockItem) error
 }
 
-type DarkStoreServer struct {
+type DarkStoreAPI struct {
 	darkstore_api.UnimplementedDarkStoreServiceServer
 	darkStoreService darkStoreService
 }
 
-func NewDarkStoreServer(darkStoreService darkStoreService) *DarkStoreServer {
-	return &DarkStoreServer{
+func NewDarkStoreServer(darkStoreService darkStoreService) *DarkStoreAPI {
+	return &DarkStoreAPI{
 		darkStoreService: darkStoreService,
 	}
 }

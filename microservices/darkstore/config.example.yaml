@@ -1,3 +1,6 @@
+grpc:
+  address: :50051
+
 database:
   host: host
   port: port

@@ -10,13 +10,13 @@ import (
 func main() {
 	cfg, err := config.LoadConfig("config.yaml")
 	if err != nil {
-		log.Fatalf("Ошибка загрузки конфигурации: %v", err)
+		log.Panicf("Ошибка загрузки конфигурации: %v", err)
 	}
 
-	storage, err := bootstrap.InitPGStorage(cfg)
-	if err != nil {
-		log.Fatal(err)
-	}
-	defer storage.Close()
-	log.Println("PostgreSQL успешно подключен")
+	darkStoreStorage := bootstrap.InitPGStorage(cfg)
+	darkStoreService := bootstrap.InitDarkStoreService(darkStoreStorage)
+	darkStoreAPI := bootstrap.InitDarkStoreAPI(darkStoreService)
+
+	bootstrap.AppRun(*darkStoreAPI, cfg.GRPC.Address)
+
 }

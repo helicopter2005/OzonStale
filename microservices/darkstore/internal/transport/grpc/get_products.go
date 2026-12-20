@@ -7,7 +7,7 @@ import (
 	"darkstore/internal/pb/darkstore_api"
 )
 
-func (s *DarkStoreServer) GetProducts(
+func (s *DarkStoreAPI) GetProducts(
 	ctx context.Context,
 	req *darkstore_api.GetProductsRequest,
 ) (*darkstore_api.GetProductsResponse, error) {

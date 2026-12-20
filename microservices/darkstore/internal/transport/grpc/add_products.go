@@ -4,10 +4,11 @@ import (
 	"context"
 
 	"darkstore/internal/pb/darkstore_api"
+
 	"google.golang.org/protobuf/types/known/emptypb"
 )
 
-func (s *DarkStoreServer) AddProducts(
+func (s *DarkStoreAPI) AddProducts(
 	ctx context.Context,
 	req *darkstore_api.AddProductsRequest,
 ) (*emptypb.Empty, error) {
