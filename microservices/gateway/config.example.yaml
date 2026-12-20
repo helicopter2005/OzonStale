@@ -1,0 +1,9 @@
+http:
+  address: :8080
+
+services:
+  darkstore:
+    address: 127.0.0.1:50051
+
+swaggerPath:
+  path: internal/pb/swagger/darkstore.swagger.json
