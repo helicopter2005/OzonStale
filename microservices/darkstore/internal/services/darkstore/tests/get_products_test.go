@@ -22,6 +22,23 @@ func (s *DarkstoreServiceSuite) TestGetProductsSuccess() {
 		},
 	}
 
+	s.cache.EXPECT().
+		GetCategory(s.ctx, filter.Category).
+		Return(nil, nil).
+		Once()
+
+	s.cache.EXPECT().
+		SetCategory(s.ctx, filter.Category, []*models.CachedProduct{
+			{
+				SKU:      "milk-001",
+				Name:     "Молоко",
+				Category: "Молочные продукты",
+				Price:    89.90,
+			},
+		}).
+		Return(nil).
+		Once()
+
 	s.storage.EXPECT().GetProducts(s.ctx, filter).Return(expected, nil)
 
 	products, err := s.service.GetProducts(s.ctx, filter)

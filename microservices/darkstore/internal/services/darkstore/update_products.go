@@ -10,5 +10,10 @@ func (s *Service) UpdateProducts(ctx context.Context, products []*models.Product
 		return err
 	}
 
-	return s.storage.UpdateProducts(ctx, products)
+	oldCategories, err := s.storage.UpdateProducts(ctx, products)
+	if err != nil {
+		return err
+	}
+	s.invalidateCategories(ctx, products, oldCategories)
+	return nil
 }

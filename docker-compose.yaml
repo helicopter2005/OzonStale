@@ -189,12 +189,39 @@ services:
     networks:
       - ozonstale-net
 
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - ozonstale-net
+
+  redis-insight:
+    image: redis/redisinsight:latest
+    container_name: redis-insight
+    ports:
+      - "127.0.0.1:5540:5540"
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - redis-insight-data:/data
+    networks:
+      - ozonstale-net
+
 volumes:
   darkstore-postgres-data:
     name: darkstore_darkstore-postgres-data
   order-postgres-data:
   dispatch-postgres-data:
   kafka-data:
+  redis-insight-data:
 
 networks:
   ozonstale-net:

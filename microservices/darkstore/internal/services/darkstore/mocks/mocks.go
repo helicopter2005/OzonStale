@@ -173,6 +173,74 @@ func (_c *Storage_GetProducts_Call) RunAndReturn(run func(ctx context.Context, f
 	return _c
 }
 
+// GetProductsAvailability provides a mock function for the type Storage
+func (_mock *Storage) GetProductsAvailability(ctx context.Context, skus []string) (map[string]models.ProductAvailability, error) {
+	ret := _mock.Called(ctx, skus)
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetProductsAvailability")
+	}
+
+	var r0 map[string]models.ProductAvailability
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []string) (map[string]models.ProductAvailability, error)); ok {
+		return returnFunc(ctx, skus)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []string) map[string]models.ProductAvailability); ok {
+		r0 = returnFunc(ctx, skus)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(map[string]models.ProductAvailability)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, []string) error); ok {
+		r1 = returnFunc(ctx, skus)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// Storage_GetProductsAvailability_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetProductsAvailability'
+type Storage_GetProductsAvailability_Call struct {
+	*mock.Call
+}
+
+// GetProductsAvailability is a helper method to define mock.On call
+//   - ctx context.Context
+//   - skus []string
+func (_e *Storage_Expecter) GetProductsAvailability(ctx any, skus any) *Storage_GetProductsAvailability_Call {
+	return &Storage_GetProductsAvailability_Call{Call: _e.mock.On("GetProductsAvailability", ctx, skus)}
+}
+
+func (_c *Storage_GetProductsAvailability_Call) Run(run func(ctx context.Context, skus []string)) *Storage_GetProductsAvailability_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 []string
+		if args[1] != nil {
+			arg1 = args[1].([]string)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *Storage_GetProductsAvailability_Call) Return(stringToProductAvailability map[string]models.ProductAvailability, err error) *Storage_GetProductsAvailability_Call {
+	_c.Call.Return(stringToProductAvailability, err)
+	return _c
+}
+
+func (_c *Storage_GetProductsAvailability_Call) RunAndReturn(run func(ctx context.Context, skus []string) (map[string]models.ProductAvailability, error)) *Storage_GetProductsAvailability_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // TakeStock provides a mock function for the type Storage
 func (_mock *Storage) TakeStock(ctx context.Context, orderID uuid.UUID, items []*models.StockItem) error {
 	ret := _mock.Called(ctx, orderID, items)
@@ -237,20 +305,31 @@ func (_c *Storage_TakeStock_Call) RunAndReturn(run func(ctx context.Context, ord
 }
 
 // UpdateProducts provides a mock function for the type Storage
-func (_mock *Storage) UpdateProducts(ctx context.Context, products []*models.Product) error {
+func (_mock *Storage) UpdateProducts(ctx context.Context, products []*models.Product) ([]string, error) {
 	ret := _mock.Called(ctx, products)
 
 	if len(ret) == 0 {
 		panic("no return value specified for UpdateProducts")
 	}
 
-	var r0 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, []*models.Product) error); ok {
+	var r0 []string
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []*models.Product) ([]string, error)); ok {
+		return returnFunc(ctx, products)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []*models.Product) []string); ok {
 		r0 = returnFunc(ctx, products)
 	} else {
-		r0 = ret.Error(0)
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]string)
+		}
 	}
-	return r0
+	if returnFunc, ok := ret.Get(1).(func(context.Context, []*models.Product) error); ok {
+		r1 = returnFunc(ctx, products)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
 }
 
 // Storage_UpdateProducts_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'UpdateProducts'
@@ -283,12 +362,236 @@ func (_c *Storage_UpdateProducts_Call) Run(run func(ctx context.Context, product
 	return _c
 }
 
-func (_c *Storage_UpdateProducts_Call) Return(err error) *Storage_UpdateProducts_Call {
+func (_c *Storage_UpdateProducts_Call) Return(strings []string, err error) *Storage_UpdateProducts_Call {
+	_c.Call.Return(strings, err)
+	return _c
+}
+
+func (_c *Storage_UpdateProducts_Call) RunAndReturn(run func(ctx context.Context, products []*models.Product) ([]string, error)) *Storage_UpdateProducts_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// NewCache creates a new instance of Cache. It also registers a testing interface on the mock and a cleanup function to assert the mocks expectations.
+// The first argument is typically a *testing.T value.
+func NewCache(t interface {
+	mock.TestingT
+	Cleanup(func())
+}) *Cache {
+	if helper, ok := t.(interface{ Helper() }); ok {
+		helper.Helper()
+	}
+
+	mock := &Cache{}
+	mock.Mock.Test(t)
+
+	t.Cleanup(func() {
+		if helper, ok := t.(interface{ Helper() }); ok {
+			helper.Helper()
+		}
+		mock.AssertExpectations(t)
+	})
+
+	return mock
+}
+
+// Cache is an autogenerated mock type for the Cache type
+type Cache struct {
+	mock.Mock
+}
+
+type Cache_Expecter struct {
+	mock *mock.Mock
+}
+
+func (_m *Cache) EXPECT() *Cache_Expecter {
+	return &Cache_Expecter{mock: &_m.Mock}
+}
+
+// DeleteCategory provides a mock function for the type Cache
+func (_mock *Cache) DeleteCategory(ctx context.Context, category string) error {
+	ret := _mock.Called(ctx, category)
+
+	if len(ret) == 0 {
+		panic("no return value specified for DeleteCategory")
+	}
+
+	var r0 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) error); ok {
+		r0 = returnFunc(ctx, category)
+	} else {
+		r0 = ret.Error(0)
+	}
+	return r0
+}
+
+// Cache_DeleteCategory_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DeleteCategory'
+type Cache_DeleteCategory_Call struct {
+	*mock.Call
+}
+
+// DeleteCategory is a helper method to define mock.On call
+//   - ctx context.Context
+//   - category string
+func (_e *Cache_Expecter) DeleteCategory(ctx any, category any) *Cache_DeleteCategory_Call {
+	return &Cache_DeleteCategory_Call{Call: _e.mock.On("DeleteCategory", ctx, category)}
+}
+
+func (_c *Cache_DeleteCategory_Call) Run(run func(ctx context.Context, category string)) *Cache_DeleteCategory_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *Cache_DeleteCategory_Call) Return(err error) *Cache_DeleteCategory_Call {
 	_c.Call.Return(err)
 	return _c
 }
 
-func (_c *Storage_UpdateProducts_Call) RunAndReturn(run func(ctx context.Context, products []*models.Product) error) *Storage_UpdateProducts_Call {
+func (_c *Cache_DeleteCategory_Call) RunAndReturn(run func(ctx context.Context, category string) error) *Cache_DeleteCategory_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetCategory provides a mock function for the type Cache
+func (_mock *Cache) GetCategory(ctx context.Context, category string) ([]*models.CachedProduct, error) {
+	ret := _mock.Called(ctx, category)
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetCategory")
+	}
+
+	var r0 []*models.CachedProduct
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) ([]*models.CachedProduct, error)); ok {
+		return returnFunc(ctx, category)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) []*models.CachedProduct); ok {
+		r0 = returnFunc(ctx, category)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]*models.CachedProduct)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string) error); ok {
+		r1 = returnFunc(ctx, category)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// Cache_GetCategory_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetCategory'
+type Cache_GetCategory_Call struct {
+	*mock.Call
+}
+
+// GetCategory is a helper method to define mock.On call
+//   - ctx context.Context
+//   - category string
+func (_e *Cache_Expecter) GetCategory(ctx any, category any) *Cache_GetCategory_Call {
+	return &Cache_GetCategory_Call{Call: _e.mock.On("GetCategory", ctx, category)}
+}
+
+func (_c *Cache_GetCategory_Call) Run(run func(ctx context.Context, category string)) *Cache_GetCategory_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *Cache_GetCategory_Call) Return(cachedProducts []*models.CachedProduct, err error) *Cache_GetCategory_Call {
+	_c.Call.Return(cachedProducts, err)
+	return _c
+}
+
+func (_c *Cache_GetCategory_Call) RunAndReturn(run func(ctx context.Context, category string) ([]*models.CachedProduct, error)) *Cache_GetCategory_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SetCategory provides a mock function for the type Cache
+func (_mock *Cache) SetCategory(ctx context.Context, category string, products []*models.CachedProduct) error {
+	ret := _mock.Called(ctx, category, products)
+
+	if len(ret) == 0 {
+		panic("no return value specified for SetCategory")
+	}
+
+	var r0 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, []*models.CachedProduct) error); ok {
+		r0 = returnFunc(ctx, category, products)
+	} else {
+		r0 = ret.Error(0)
+	}
+	return r0
+}
+
+// Cache_SetCategory_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SetCategory'
+type Cache_SetCategory_Call struct {
+	*mock.Call
+}
+
+// SetCategory is a helper method to define mock.On call
+//   - ctx context.Context
+//   - category string
+//   - products []*models.CachedProduct
+func (_e *Cache_Expecter) SetCategory(ctx any, category any, products any) *Cache_SetCategory_Call {
+	return &Cache_SetCategory_Call{Call: _e.mock.On("SetCategory", ctx, category, products)}
+}
+
+func (_c *Cache_SetCategory_Call) Run(run func(ctx context.Context, category string, products []*models.CachedProduct)) *Cache_SetCategory_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []*models.CachedProduct
+		if args[2] != nil {
+			arg2 = args[2].([]*models.CachedProduct)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *Cache_SetCategory_Call) Return(err error) *Cache_SetCategory_Call {
+	_c.Call.Return(err)
+	return _c
+}
+
+func (_c *Cache_SetCategory_Call) RunAndReturn(run func(ctx context.Context, category string, products []*models.CachedProduct) error) *Cache_SetCategory_Call {
 	_c.Call.Return(run)
 	return _c
 }

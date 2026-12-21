@@ -10,6 +10,7 @@ import (
 type Config struct {
 	Database DatabaseConfig `yaml:"database"`
 	GRPC     GRPCConfig     `yaml:"grpc"`
+	Redis    RedisConfig    `yaml:"redis"`
 }
 
 type DatabaseConfig struct {
@@ -19,6 +20,11 @@ type DatabaseConfig struct {
 	Password string `yaml:"password"`
 	DBName   string `yaml:"name"`
 	SSLMode  string `yaml:"ssl_mode"`
+}
+
+type RedisConfig struct {
+	Host string `yaml:"host"`
+	Port int    `yaml:"port"`
 }
 
 type GRPCConfig struct {

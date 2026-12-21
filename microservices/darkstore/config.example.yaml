@@ -2,9 +2,13 @@ grpc:
   address: :50051
 
 database:
-  host: host
-  port: port
+  host: localhost
+  port: 5432
   username: postgres
   password: postgres
-  name: name_db
+  name: darkstore_db
   ssl_mode: disable
+
+redis:
+  host: localhost
+  port: 6379

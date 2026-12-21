@@ -5,6 +5,7 @@ import (
 
 	"darkstore/config"
 	"darkstore/internal/bootstrap"
+	"darkstore/internal/storage/redis"
 )
 
 func main() {
@@ -14,9 +15,14 @@ func main() {
 	}
 
 	darkStoreStorage := bootstrap.InitPGStorage(cfg)
-	darkStoreService := bootstrap.InitDarkStoreService(darkStoreStorage)
+
+	redisClient := bootstrap.InitRedis(cfg)
+	defer redisClient.Close()
+
+	redisStorage := redis.NewRedisStorage(redisClient)
+
+	darkStoreService := bootstrap.InitDarkStoreService(darkStoreStorage, redisStorage)
 	darkStoreAPI := bootstrap.InitDarkStoreAPI(darkStoreService)
 
 	bootstrap.AppRun(*darkStoreAPI, cfg.GRPC.Address)
-
 }

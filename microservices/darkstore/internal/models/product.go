@@ -19,6 +19,11 @@ type ProductFilter struct {
 	Category string
 }
 
+type ProductAvailability struct {
+	Quantity int32
+	IsActive bool
+}
+
 func (p *Product) IsAvailable() bool {
 	return p.IsActive && p.Quantity > 0
 }

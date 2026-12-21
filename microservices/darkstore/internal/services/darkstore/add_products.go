@@ -10,5 +10,9 @@ func (s *Service) AddProducts(ctx context.Context, products []*models.Product) e
 		return err
 	}
 
-	return s.storage.AddProducts(ctx, products)
+	if err := s.storage.AddProducts(ctx, products); err != nil {
+		return err
+	}
+	s.invalidateCategories(ctx, products, nil)
+	return nil
 }
