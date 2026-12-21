@@ -1,0 +1,14 @@
+grpc:
+  address: :50052
+
+database:
+  host: localhost
+  port: 5433
+  username: postgres
+  password: postgres
+  name: order_db
+  ssl_mode: disable
+
+services:
+  darkstore:
+    address: localhost:50051

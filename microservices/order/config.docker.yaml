@@ -1,0 +1,14 @@
+grpc:
+  address: :50052
+
+database:
+  host: order-postgres
+  port: 5432
+  username: postgres
+  password: postgres
+  name: order_db
+  ssl_mode: disable
+
+services:
+  darkstore:
+    address: darkstore:50051

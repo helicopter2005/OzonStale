@@ -32,6 +32,25 @@ services:
     networks:
       - ozonstale-net
 
+  order-postgres:
+    image: postgres:17-alpine
+    container_name: order-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: order_db
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - order-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d order_db" ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - ozonstale-net
+
   gateway:
     build:
       context: ./microservices/gateway
@@ -51,6 +70,7 @@ services:
 volumes:
   darkstore-postgres-data:
     name: darkstore_darkstore-postgres-data
+  order-postgres-data:
 
 networks:
   ozonstale-net:
