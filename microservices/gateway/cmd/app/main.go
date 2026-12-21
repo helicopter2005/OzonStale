@@ -23,7 +23,11 @@ func main() {
 		return
 	}
 
-	router := bootstrap.InitRouter(gateway, cfg.Swagger.Path)
+	router, err := bootstrap.InitRouter(gateway, cfg.Swagger.Paths)
+	if err != nil {
+		log.Printf("Ошибка инициализации Swagger: %v", err)
+		return
+	}
 
 	if err := bootstrap.RunHTTPServer(cfg.HTTP.Address, router); err != nil {
 		log.Printf("Ошибка запуска Gateway: %v", err)

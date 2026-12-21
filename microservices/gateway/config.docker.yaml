@@ -8,4 +8,6 @@ services:
     address: order:50052
 
 swagger:
-  path: internal/pb/swagger/proto/v1/order_api/order.swagger.json
+  paths:
+    - internal/pb/swagger/proto/v1/darkstore_api/darkstore.swagger.json
+    - internal/pb/swagger/proto/v1/order_api/order.swagger.json

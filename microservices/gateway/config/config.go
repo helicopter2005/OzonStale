@@ -14,7 +14,7 @@ type Config struct {
 }
 
 type SwaggerConfig struct {
-	Path string `yaml:"path"`
+	Paths []string `yaml:"paths"`
 }
 
 type HTTPConfig struct {

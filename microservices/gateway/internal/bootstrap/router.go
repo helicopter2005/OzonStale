@@ -7,11 +7,16 @@ import (
 	httpSwagger "github.com/swaggo/http-swagger/v2"
 )
 
-func InitRouter(gateway http.Handler, swaggerPath string) http.Handler {
+func InitRouter(gateway http.Handler, swaggerPaths []string) (http.Handler, error) {
+	spec, err := buildSwagger(swaggerPaths)
+	if err != nil {
+		return nil, err
+	}
 	r := chi.NewRouter()
 
 	r.Get("/swagger.json", func(w http.ResponseWriter, r *http.Request) {
-		http.ServeFile(w, r, swaggerPath)
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write(spec)
 	})
 
 	r.Get("/docs/*", httpSwagger.Handler(
@@ -20,5 +25,5 @@ func InitRouter(gateway http.Handler, swaggerPath string) http.Handler {
 
 	r.Mount("/", gateway)
 
-	return r
+	return r, nil
 }
