@@ -8,7 +8,7 @@ import (
 	"github.com/google/uuid"
 )
 
-// UpdateOrderStatus возвращает false, если заказ отсутствует или статус уже изменился.
+// UpdateOrderStatus возвращает false, если заказ отсутствует или статус уже изменился
 func (s *PGStorage) UpdateOrderStatus(ctx context.Context, orderID uuid.UUID, expectedStatus, newStatus string) (bool, error) {
 	if expectedStatus == newStatus {
 		return false, nil

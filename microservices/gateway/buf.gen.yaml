@@ -4,14 +4,23 @@ managed:
   enabled: true
   disable:
     - path: google
+
   override:
     - file_option: go_package
       path: proto/v1/darkstore_api
       value: gateway/internal/pb/darkstore/darkstore_api
 
     - file_option: go_package
-      path: proto/v1/models
+      path: proto/v1/models/darkstore_model.proto
       value: gateway/internal/pb/darkstore/models
+
+    - file_option: go_package
+      path: proto/v1/order_api
+      value: gateway/internal/pb/order/order_api
+
+    - file_option: go_package
+      path: proto/v1/models/order_model.proto
+      value: gateway/internal/pb/order/models
 
 plugins:
   - local: protoc-gen-go
@@ -28,12 +37,12 @@ plugins:
 
   - local: protoc-gen-openapiv2
     out: internal/pb/swagger
-    strategy: all
-    opt:
-      - allow_merge=true
-      - merge_file_name=darkstore
 
 inputs:
   - directory: ../darkstore
     paths:
       - ../darkstore/api/proto
+
+  - directory: ../order
+    paths:
+      - ../order/api/proto

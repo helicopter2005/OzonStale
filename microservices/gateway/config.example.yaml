@@ -4,6 +4,8 @@ http:
 services:
   darkstore:
     address: 127.0.0.1:50051
+  order:
+    address: 127.0.0.1:50052
 
-swaggerPath:
-  path: internal/pb/swagger/darkstore.swagger.json
+swagger:
+  path: internal/pb/swagger/proto/v1/order_api/order.swagger.json

@@ -23,8 +23,8 @@ type HTTPConfig struct {
 
 type ServicesConfig struct {
 	Darkstore GRPCClientConfig `yaml:"darkstore"`
+	Order     GRPCClientConfig `yaml:"order"`
 }
-
 type GRPCClientConfig struct {
 	Address string `yaml:"address"`
 }

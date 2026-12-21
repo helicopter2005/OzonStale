@@ -14,7 +14,11 @@ func main() {
 	}
 
 	orderStorage := bootstrap.InitPGStorage(cfg)
-	defer orderStorage.Close()
 
-	log.Println("PostgreSQL Order успешно инициализирован")
+	darkstoreClient := bootstrap.InitDarkstoreClient(cfg)
+	defer darkstoreClient.Close()
+
+	orderService := bootstrap.InitOrderService(orderStorage, darkstoreClient)
+	orderAPI := bootstrap.InitOrderAPI(orderService)
+	bootstrap.AppRun(orderAPI, cfg.GRPC.Address)
 }

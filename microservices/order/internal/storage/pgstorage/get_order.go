@@ -11,11 +11,11 @@ import (
 )
 
 func (s *PGStorage) GetOrderByID(ctx context.Context, userID string, orderID uuid.UUID) (*models.Order, error) {
-	return s.getOrder(ctx, squirrel.Eq{"o.user_id": userID, "o.id": orderID})
+	return s.getOrder(ctx, squirrel.Eq{"orders.user_id": userID, "orders.id": orderID})
 }
 
 func (s *PGStorage) GetOrderByIdempotencyKey(ctx context.Context, userID, key string) (*models.Order, error) {
-	return s.getOrder(ctx, squirrel.Eq{"o.user_id": userID, "o.idempotency_key": key})
+	return s.getOrder(ctx, squirrel.Eq{"orders.user_id": userID, "orders.idempotency_key": key})
 }
 
 func (s *PGStorage) getOrder(ctx context.Context, filter squirrel.Eq) (*models.Order, error) {
@@ -30,13 +30,13 @@ func (s *PGStorage) getOrder(ctx context.Context, filter squirrel.Eq) (*models.O
 }
 
 func (s *PGStorage) getOrdersQuery(filter squirrel.Eq) squirrel.Sqlizer {
-	return squirrel.Select("o.id", "o.user_id", "o.status", "o.address",
-		"o.items_total", "o.idempotency_key", "o.created_at",
-		"i.sku", "i.name", "i.price", "i.qty").
-		From("orders o").
-		Join("order_items i ON i.order_id = o.id").
+	return squirrel.Select("orders.id", "orders.user_id", "orders.status", "orders.address",
+		"orders.items_total", "orders.idempotency_key", "orders.created_at",
+		"order_items.sku", "order_items.name", "order_items.price", "order_items.qty").
+		From("orders").
+		Join("order_items ON order_items.order_id = orders.id").
 		Where(filter).
-		OrderBy("o.created_at DESC", "o.id", "i.sku").
+		OrderBy("orders.created_at DESC", "orders.id", "order_items.sku").
 		PlaceholderFormat(squirrel.Dollar)
 }
 

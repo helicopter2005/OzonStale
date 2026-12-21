@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package order.v1;
+
+import "google/api/annotations.proto";
+import "proto/v1/models/order_model.proto";
+
+option go_package = "order/internal/pb/order_api";
+
+service OrderService {
+  rpc CreateOrder(CreateOrderRequest) returns (CreateOrderResponse) {
+    option (google.api.http) = {
+      post: "/orders"
+      body: "*"
+    };
+  }
+
+  rpc GetOrder(GetOrderRequest) returns (GetOrderResponse) {
+    option (google.api.http) = {
+      get: "/orders/{id}"
+    };
+  }
+
+  rpc ListOrders(ListOrdersRequest) returns (ListOrdersResponse) {
+    option (google.api.http) = {
+      get: "/orders"
+    };
+  }
+}
+
+message CreateOrderRequest {
+  string address = 1;
+  repeated order.models.v1.CreateOrderItem items = 2;
+}
+
+message CreateOrderResponse {
+  order.models.v1.Order order = 1;
+}
+
+message GetOrderRequest {
+  string id = 1;
+}
+
+message GetOrderResponse {
+  order.models.v1.Order order = 1;
+}
+
+message ListOrdersRequest {}
+
+message ListOrdersResponse {
+  repeated order.models.v1.Order orders = 1;
+}

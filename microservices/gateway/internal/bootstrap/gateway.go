@@ -6,6 +6,7 @@ import (
 
 	"gateway/config"
 	"gateway/internal/pb/darkstore/darkstore_api"
+	"gateway/internal/pb/order/order_api"
 
 	"github.com/grpc-ecosystem/grpc-gateway/v2/runtime"
 	"google.golang.org/grpc"
@@ -16,9 +17,13 @@ func InitGateway(
 	ctx context.Context,
 	cfg *config.Config,
 ) (*runtime.ServeMux, error) {
-	mux := runtime.NewServeMux()
+	mux := runtime.NewServeMux(
+		runtime.WithIncomingHeaderMatcher(incomingHeaderMatcher),
+	)
 
-	opts := []grpc.DialOption{grpc.WithTransportCredentials(insecure.NewCredentials())}
+	opts := []grpc.DialOption{
+		grpc.WithTransportCredentials(insecure.NewCredentials()),
+	}
 
 	err := darkstore_api.RegisterDarkStoreServiceHandlerFromEndpoint(
 		ctx,
@@ -28,6 +33,16 @@ func InitGateway(
 	)
 	if err != nil {
 		return nil, fmt.Errorf("ошибка регистрации Darkstore: %w", err)
+	}
+
+	err = order_api.RegisterOrderServiceHandlerFromEndpoint(
+		ctx,
+		mux,
+		cfg.Services.Order.Address,
+		opts,
+	)
+	if err != nil {
+		return nil, fmt.Errorf("ошибка регистрации Order: %w", err)
 	}
 
 	return mux, nil

@@ -51,6 +51,22 @@ services:
     networks:
       - ozonstale-net
 
+  order:
+    build:
+      context: ./microservices/order
+      dockerfile: Dockerfile
+    image: ozonstale-order:local
+    container_name: order
+    volumes:
+      - ./microservices/order/config.docker.yaml:/app/config.yaml:ro
+    depends_on:
+      order-postgres:
+        condition: service_healthy
+      darkstore:
+        condition: service_started
+    networks:
+      - ozonstale-net
+
   gateway:
     build:
       context: ./microservices/gateway
@@ -63,6 +79,8 @@ services:
       - "127.0.0.1:8080:8080"
     depends_on:
       darkstore:
+        condition: service_started
+      order:
         condition: service_started
     networks:
       - ozonstale-net

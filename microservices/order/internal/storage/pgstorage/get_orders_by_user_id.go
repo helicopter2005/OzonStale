@@ -9,5 +9,5 @@ import (
 )
 
 func (s *PGStorage) GetOrdersByUserID(ctx context.Context, userID string) ([]*models.Order, error) {
-	return s.getOrders(ctx, squirrel.Eq{"o.user_id": userID})
+	return s.getOrders(ctx, squirrel.Eq{"orders.user_id": userID})
 }
