@@ -67,6 +67,55 @@ services:
     networks:
       - ozonstale-net
 
+  dispatch-postgres:
+    image: postgres:17-alpine
+    container_name: dispatch-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: dispatch_db
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - dispatch-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d dispatch_db" ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - ozonstale-net
+
+  dispatch:
+    build:
+      context: ./microservices/dispatch
+      dockerfile: Dockerfile
+    image: ozonstale-dispatch:local
+    container_name: dispatch
+    volumes:
+      - ./microservices/dispatch/config.docker.yaml:/app/config.yaml:ro
+    depends_on:
+      dispatch-postgres:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+    networks:
+      - ozonstale-net
+
+  kafka-init:
+    image: apache/kafka:3.9.1
+    depends_on:
+      kafka:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        for topic in order.events delivery.events; do
+          /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --create --if-not-exists --topic "$$topic" --partitions 3 --replication-factor 1
+        done
+    networks:
+      - ozonstale-net
+
   gateway:
     build:
       context: ./microservices/gateway
@@ -81,6 +130,8 @@ services:
       darkstore:
         condition: service_started
       order:
+        condition: service_started
+      dispatch:
         condition: service_started
     networks:
       - ozonstale-net
@@ -142,6 +193,7 @@ volumes:
   darkstore-postgres-data:
     name: darkstore_darkstore-postgres-data
   order-postgres-data:
+  dispatch-postgres-data:
   kafka-data:
 
 networks:

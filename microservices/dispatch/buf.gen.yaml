@@ -1,0 +1,12 @@
+version: v2
+plugins:
+  - local: protoc-gen-go
+    out: .
+    opt: module=dispatch
+  - local: protoc-gen-go-grpc
+    out: .
+    opt: module=dispatch
+inputs:
+  - directory: .
+    paths:
+      - api/proto

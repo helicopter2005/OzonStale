@@ -73,6 +73,8 @@ func addSwaggerHeaders(op swaggerOperation) {
 		params = append(params, map[string]any{"name": name, "in": "header", "type": "string", "required": required, "description": description})
 	}
 	switch op["operationId"] {
+	case "DispatchService_GetCurrentDelivery", "DispatchService_Deliver":
+		add("X-Courier-ID", "UUID курьера из GET /couriers", true)
 	case "OrderService_CreateOrder", "OrderService_GetOrder", "OrderService_ListOrders":
 		add("X-User-ID", "Идентификатор покупателя, например user-123.", true)
 	}

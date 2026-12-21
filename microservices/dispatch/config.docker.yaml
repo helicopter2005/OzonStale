@@ -1,0 +1,21 @@
+grpc:
+  address: :50053
+
+database:
+  host: dispatch-postgres
+  port: 5432
+  username: postgres
+  password: postgres
+  name: dispatch_db
+  ssl_mode: disable
+
+kafka:
+  host: kafka
+  port: 29092
+  order_topic: order.events
+  delivery_topic: delivery.events
+
+outbox:
+  interval: 1s
+  batch_size: 100
+

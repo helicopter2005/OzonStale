@@ -22,6 +22,14 @@ managed:
       path: proto/v1/models/order_model.proto
       value: gateway/internal/pb/order/models
 
+    - file_option: go_package
+      path: proto/v1/dispatch_api
+      value: gateway/internal/pb/dispatch/dispatch_api
+
+    - file_option: go_package
+      path: proto/v1/models/dispatch_model.proto
+      value: gateway/internal/pb/dispatch/models
+
 plugins:
   - local: protoc-gen-go
     out: .
@@ -46,3 +54,7 @@ inputs:
   - directory: ../order
     paths:
       - ../order/api/proto
+
+  - directory: ../dispatch
+    paths:
+      - ../dispatch/api/proto

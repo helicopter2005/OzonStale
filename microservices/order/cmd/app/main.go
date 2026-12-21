@@ -32,7 +32,10 @@ func main() {
 
 	ctx, cancel := context.WithCancel(context.Background())
 
+	deliveryProcessor := bootstrap.InitDeliveryProcessor(orderService)
+	deliveryConsumer := bootstrap.InitDeliveryConsumer(cfg, deliveryProcessor)
 	var wg sync.WaitGroup
+	wg.Go(func() { deliveryConsumer.Consume(ctx) })
 
 	wg.Go(func() {
 		outboxWorker.Run(ctx)

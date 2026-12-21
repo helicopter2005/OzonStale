@@ -9,6 +9,7 @@ import (
 )
 
 type Storage interface {
+	GetOrderStatus(ctx context.Context, id uuid.UUID) (string, error)
 	CreateOrder(ctx context.Context, order *models.Order) (bool, error)
 	GetOrderByID(ctx context.Context, userID string, orderID uuid.UUID) (*models.Order, error)
 	GetOrderByIdempotencyKey(ctx context.Context, userID, key string) (*models.Order, error)

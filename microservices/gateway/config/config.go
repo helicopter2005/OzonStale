@@ -22,6 +22,7 @@ type HTTPConfig struct {
 }
 
 type ServicesConfig struct {
+	Dispatch  GRPCClientConfig `yaml:"dispatch"`
 	Darkstore GRPCClientConfig `yaml:"darkstore"`
 	Order     GRPCClientConfig `yaml:"order"`
 }

@@ -2,6 +2,8 @@ http:
   address: :8080
 
 services:
+  dispatch:
+    address: 127.0.0.1:50053
   darkstore:
     address: 127.0.0.1:50051
   order:
@@ -9,5 +11,6 @@ services:
 
 swagger:
   paths:
+    - internal/pb/swagger/proto/v1/dispatch_api/dispatch.swagger.json
     - internal/pb/swagger/proto/v1/darkstore_api/darkstore.swagger.json
     - internal/pb/swagger/proto/v1/order_api/order.swagger.json

@@ -6,6 +6,7 @@ import (
 
 	"gateway/config"
 	"gateway/internal/pb/darkstore/darkstore_api"
+	"gateway/internal/pb/dispatch/dispatch_api"
 	"gateway/internal/pb/order/order_api"
 
 	"github.com/grpc-ecosystem/grpc-gateway/v2/runtime"
@@ -45,5 +46,8 @@ func InitGateway(
 		return nil, fmt.Errorf("ошибка регистрации Order: %w", err)
 	}
 
+	if err := dispatch_api.RegisterDispatchServiceHandlerFromEndpoint(ctx, mux, cfg.Services.Dispatch.Address, opts); err != nil {
+		return nil, fmt.Errorf("ошибка регистрации Dispatch: %w", err)
+	}
 	return mux, nil
 }

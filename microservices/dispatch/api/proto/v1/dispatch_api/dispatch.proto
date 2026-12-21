@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package dispatch.v1;
+
+import "google/api/annotations.proto";
+import "proto/v1/models/dispatch_model.proto";
+
+option go_package = "dispatch/internal/pb/dispatch_api";
+
+service DispatchService {
+  rpc CreateCourier(CreateCourierRequest) returns (CreateCourierResponse) {
+    option (google.api.http) = { post: "/couriers" body: "*" };
+  }
+
+  rpc ListCouriers(ListCouriersRequest) returns (ListCouriersResponse) {
+    option (google.api.http) = { get: "/couriers" };
+  }
+
+  rpc GetCurrentDelivery(GetCurrentDeliveryRequest) returns (GetCurrentDeliveryResponse) {
+    option (google.api.http) = { get: "/couriers/me/delivery" };
+  }
+
+  rpc Deliver(DeliverRequest) returns (DeliverResponse) {
+    option (google.api.http) = { post: "/deliveries/{id}/deliver" };
+  }
+}
+
+message CreateCourierRequest { string name = 1; }
+message CreateCourierResponse { dispatch.models.v1.Courier courier = 1; }
+message ListCouriersRequest {}
+message ListCouriersResponse { repeated dispatch.models.v1.Courier couriers = 1; }
+message GetCurrentDeliveryRequest {}
+message GetCurrentDeliveryResponse { dispatch.models.v1.Delivery delivery = 1; }
+message DeliverRequest { string id = 1; }
+message DeliverResponse { dispatch.models.v1.Delivery delivery = 1; }

@@ -7,7 +7,11 @@ import (
 	"github.com/google/uuid"
 )
 
-const EventTypeOrderConfirmed = "order.confirmed"
+const (
+	EventTypeOrderConfirmed = "order.confirmed"
+	EventDeliveryStarted    = "delivery.started"
+	EventDeliveryDelivered  = "delivery.delivered"
+)
 
 type Event struct {
 	EventID    uuid.UUID       `json:"event_id"`
@@ -25,4 +29,9 @@ type OutboxEvent struct {
 	ID      int64
 	OrderID uuid.UUID
 	Event   Event
+}
+
+type DeliveryPayload struct {
+	OrderID    uuid.UUID `json:"order_id"`
+	DeliveryID uuid.UUID `json:"delivery_id"`
 }
