@@ -2,7 +2,6 @@ package dispatch
 
 import (
 	"context"
-	"strings"
 
 	"dispatch/internal/models"
 
@@ -27,7 +26,6 @@ func NewService(storage Storage) *Service {
 	return &Service{storage: storage, wake: make(chan struct{}, 1)}
 }
 
-// Одного сигнала достаточно: диспетчер назначает все доступные пары.
 func (s *Service) Notify() {
 	select {
 	case s.wake <- struct{}{}:
@@ -36,19 +34,3 @@ func (s *Service) Notify() {
 }
 
 func (s *Service) Wakeups() <-chan struct{} { return s.wake }
-
-func (s *Service) CreateCourier(ctx context.Context, name string) (*models.Courier, error) {
-	name = strings.TrimSpace(name)
-	if name == "" {
-		return nil, models.ErrInvalidCourier
-	}
-	c, err := s.storage.CreateCourier(ctx, name)
-	if err == nil {
-		s.Notify()
-	}
-	return c, err
-}
-
-func (s *Service) ListCouriers(ctx context.Context) ([]*models.Courier, error) {
-	return s.storage.ListCouriers(ctx)
-}

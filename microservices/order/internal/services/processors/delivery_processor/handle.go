@@ -5,16 +5,22 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/google/uuid"
 	"order/internal/models"
+
+	"github.com/google/uuid"
 )
 
 type service interface {
 	ApplyDeliveryEvent(context.Context, uuid.UUID, string) error
 }
-type Processor struct{ service service }
+type Processor struct {
+	service service
+}
 
-func New(s service) *Processor { return &Processor{service: s} }
+func New(s service) *Processor {
+	return &Processor{service: s}
+}
+
 func (p *Processor) Handle(ctx context.Context, key, value []byte) error {
 	var event models.Event
 	if err := json.Unmarshal(value, &event); err != nil {

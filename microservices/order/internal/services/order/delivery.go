@@ -3,8 +3,9 @@ package order
 import (
 	"context"
 	"fmt"
-	"github.com/google/uuid"
 	"order/internal/models"
+
+	"github.com/google/uuid"
 )
 
 func (s *Service) ApplyDeliveryEvent(ctx context.Context, id uuid.UUID, eventType string) error {
@@ -21,6 +22,7 @@ func (s *Service) ApplyDeliveryEvent(ctx context.Context, id uuid.UUID, eventTyp
 	if err != nil || changed {
 		return err
 	}
+
 	status, err := s.storage.GetOrderStatus(ctx, id)
 	if err != nil {
 		return err
@@ -28,5 +30,6 @@ func (s *Service) ApplyDeliveryEvent(ctx context.Context, id uuid.UUID, eventTyp
 	if status == to || status == models.OrderStatusDelivered {
 		return nil
 	}
+
 	return fmt.Errorf("заказ %s: недопустимый переход %s → %s", id, status, to)
 }

@@ -69,7 +69,7 @@ func (s *PGStorage) Deliver(ctx context.Context, courierID, id uuid.UUID) (*mode
 	if err != nil {
 		return nil, err
 	}
-	if err := updateOne(ctx, tx, "UPDATE couriers SET status='idle' WHERE id=$1 AND status='busy'", courierID); err != nil {
+	if err := updateOne(ctx, tx, courierStatusQuery(courierID, "busy", "idle")); err != nil {
 		return nil, err
 	}
 	if err := insertEvent(ctx, tx, models.EventDeliveryDelivered, d.OrderID, id); err != nil {

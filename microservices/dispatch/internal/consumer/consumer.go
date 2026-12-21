@@ -21,7 +21,7 @@ type Consumer struct {
 func NewConsumer(address, topic string, p processor, notify func()) *Consumer {
 	return &Consumer{
 		reader: kafka.NewReader(kafka.ReaderConfig{
-			Brokers: []string{address}, Topic: topic, GroupID: "fulfillment",
+			Brokers: []string{address}, Topic: topic, GroupID: "dispatch",
 			StartOffset: kafka.FirstOffset, CommitInterval: 0,
 		}),
 		processor: p, notify: notify,
