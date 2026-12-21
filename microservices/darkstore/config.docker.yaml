@@ -8,3 +8,7 @@ database:
   password: postgres
   name: darkstore_db
   ssl_mode: disable
+
+redis:
+  host: redis
+  port: 6379
