@@ -68,6 +68,20 @@ CREATE TABLE IF NOT EXISTS order_items (
 
     PRIMARY KEY (order_id, sku)
 );
+
+CREATE TABLE IF NOT EXISTS outbox (
+    id         bigserial PRIMARY KEY,
+    event_id   uuid NOT NULL UNIQUE,
+    order_id   uuid NOT NULL,
+    type       text NOT NULL,
+    payload    jsonb NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    sent_at    timestamptz
+);
+
+CREATE INDEX IF NOT EXISTS outbox_pending_idx
+    ON outbox (id)
+    WHERE sent_at IS NULL;
     `
 
 	_, err := s.pool.Exec(ctx, sql)

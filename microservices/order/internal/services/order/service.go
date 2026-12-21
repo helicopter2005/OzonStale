@@ -14,6 +14,7 @@ type Storage interface {
 	GetOrderByIdempotencyKey(ctx context.Context, userID, key string) (*models.Order, error)
 	GetOrdersByUserID(ctx context.Context, userID string) ([]*models.Order, error)
 	UpdateOrderStatus(ctx context.Context, orderID uuid.UUID, expectedStatus, newStatus string) (bool, error)
+	ConfirmOrder(ctx context.Context, orderID uuid.UUID, event *models.Event) (bool, error)
 }
 
 type DarkstoreClient interface {

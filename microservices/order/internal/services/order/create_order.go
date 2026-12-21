@@ -2,11 +2,13 @@ package order
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"math"
 	"slices"
 	"strings"
+	"time"
 
 	"order/internal/models"
 
@@ -102,6 +104,7 @@ func (s *Service) saveOrder(ctx context.Context, req CreateOrderRequest, quantit
 	return order, nil
 }
 
+// CompleteOrder вызывает TakeStock после создания order и orderItems и создает событие в outbox при успехе
 func (s *Service) CompleteOrder(ctx context.Context, userID string, id uuid.UUID) (*models.Order, error) {
 	order, err := s.GetOrder(ctx, userID, id)
 	if err != nil {
@@ -112,19 +115,38 @@ func (s *Service) CompleteOrder(ctx context.Context, userID string, id uuid.UUID
 		return orderResult(order)
 	}
 
-	next := models.OrderStatusConfirmed
+	var changed bool
+	var next string
+
 	err = s.darkstoreClient.TakeStock(ctx, id, order.Items)
-	if errors.Is(err, models.ErrInsufficientStock) {
+
+	switch {
+	case err == nil:
+		event, eventErr := newOrderConfirmedEvent(order)
+		if eventErr != nil {
+			return nil, eventErr
+		}
+
+		next = models.OrderStatusConfirmed
+		changed, err = s.storage.ConfirmOrder(ctx, id, event)
+
+	case errors.Is(err, models.ErrInsufficientStock):
 		next = models.OrderStatusCancelled
-	} else if err != nil {
-		// При неизвестном результате оставляем created для повторной попытки
+		changed, err = s.storage.UpdateOrderStatus(
+			ctx,
+			id,
+			models.OrderStatusCreated,
+			next,
+		)
+
+	default:
 		return nil, err
 	}
 
-	changed, err := s.storage.UpdateOrderStatus(ctx, id, models.OrderStatusCreated, next)
 	if err != nil {
 		return nil, err
 	}
+
 	if !changed {
 		order, err = s.GetOrder(ctx, userID, id)
 		if err != nil {
@@ -133,6 +155,7 @@ func (s *Service) CompleteOrder(ctx context.Context, userID string, id uuid.UUID
 	} else {
 		order.Status = next
 	}
+
 	return orderResult(order)
 }
 
@@ -141,4 +164,22 @@ func orderResult(order *models.Order) (*models.Order, error) {
 		return order, models.ErrInsufficientStock
 	}
 	return order, nil
+}
+
+// newOrderConfirmedEvent формирует событие в
+func newOrderConfirmedEvent(order *models.Order) (*models.Event, error) {
+	payload, err := json.Marshal(models.OrderConfirmedPayload{
+		OrderID: order.ID,
+		Address: order.Address,
+	})
+	if err != nil {
+		return nil, fmt.Errorf("сериализация события подтверждения заказа: %w", err)
+	}
+
+	return &models.Event{
+		EventID:    uuid.New(),
+		Type:       models.EventTypeOrderConfirmed,
+		OccurredAt: time.Now().UTC(),
+		Payload:    payload,
+	}, nil
 }

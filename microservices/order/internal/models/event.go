@@ -1,0 +1,22 @@
+package models
+
+import (
+	"encoding/json"
+	"time"
+
+	"github.com/google/uuid"
+)
+
+const EventTypeOrderConfirmed = "order.confirmed"
+
+type Event struct {
+	EventID    uuid.UUID       `json:"event_id"`
+	Type       string          `json:"type"`
+	OccurredAt time.Time       `json:"occurred_at"`
+	Payload    json.RawMessage `json:"payload"`
+}
+
+type OrderConfirmedPayload struct {
+	OrderID uuid.UUID `json:"order_id"`
+	Address string    `json:"address"`
+}
