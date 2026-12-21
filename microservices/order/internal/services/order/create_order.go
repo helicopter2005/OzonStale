@@ -166,7 +166,7 @@ func orderResult(order *models.Order) (*models.Order, error) {
 	return order, nil
 }
 
-// newOrderConfirmedEvent формирует событие в
+// newOrderConfirmedEvent формирует event с его созданием в outbox
 func newOrderConfirmedEvent(order *models.Order) (*models.Event, error) {
 	payload, err := json.Marshal(models.OrderConfirmedPayload{
 		OrderID: order.ID,

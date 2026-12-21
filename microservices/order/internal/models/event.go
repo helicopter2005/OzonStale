@@ -20,3 +20,9 @@ type OrderConfirmedPayload struct {
 	OrderID uuid.UUID `json:"order_id"`
 	Address string    `json:"address"`
 }
+
+type OutboxEvent struct {
+	ID      int64
+	OrderID uuid.UUID
+	Event   Event
+}
